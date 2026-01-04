@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body p-4">
+                <h2 class="text-center mb-4">Stroke Risk Prediction</h2>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="gender" class="form-label">Gender</label>
+                            <select name="gender" id="gender" class="form-select" required>
+                                <option value="">Choose...</option>
+                                <option value="1">Male (1)</option>
+                                <option value="0">Female (0)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="age" class="form-label">Age</label>
+                            <input type="number" name="age" id="age" class="form-control" min="0" max="120" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="hypertension" class="form-label">Hypertension</label>
+                            <select name="hypertension" id="hypertension" class="form-select" required>
+                                <option value="">Choose...</option>
+                                <option value="0">No</option>
+                                <option value="1">Yes</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="heart_disease" class="form-label">Heart Disease</label>
+                            <select name="heart_disease" id="heart_disease" class="form-select" required>
+                                <option value="">Choose...</option>
+                                <option value="0">No</option>
+                                <option value="1">Yes</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="ever_married" class="form-label">Ever Married</label>
+                            <select name="ever_married" id="ever_married" class="form-select" required>
+                                <option value="">Choose...</option>
+                                <option value="1">Yes (1)</option>
+                                <option value="0">No (0)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="work_type" class="form-label">Work Type</label>
+                            <select name="work_type" id="work_type" class="form-select" required>
+                                <option value="">Choose...</option>
+                                <option value="0">Private (0)</option>
+                                <option value="1">Self-employed (1)</option>
+                                <option value="2">Government Job (2)</option>
+                                <option value="3">Never worked (3)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="residence_type" class="form-label">Residence Type</label>
+                            <select name="residence_type" id="residence_type" class="form-select" required>
+                                <option value="">Choose...</option>
+                                <option value="1">Urban (1)</option>
+                                <option value="0">Rural (0)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="avg_glucose_level" class="form-label">Average Glucose Level</label>
+                            <input type="number" name="avg_glucose_level" id="avg_glucose_level" class="form-control" step="0.01" min="0" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="bmi" class="form-label">BMI</label>
+                            <input type="number" name="bmi" id="bmi" class="form-control" step="0.01" min="0" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="smoking_status" class="form-label">Smoking Status</label>
+                            <select name="smoking_status" id="smoking_status" class="form-select" required>
+                                <option value="">Choose...</option>
+                                <option value="0">Never Smoked (0)</option>
+                                <option value="1">Formerly Smoked (1)</option>
+                                <option value="2">Currently Smoking (2)</option>
+                                <option value="3">Unknown (3)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary">Predict Risk</button>
+                    </div>
+                </form>
+                {% if prediction_result %}
+                <div class="mt-4">
+                    <div class="alert {% if 'High' in prediction_result %}alert-danger{% else %}alert-success{% endif %}">
+                        <h4 class="alert-heading">Prediction Result</h4>
+                        <p class="mb-0">{{ prediction_result }}</p>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

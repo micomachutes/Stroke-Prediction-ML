@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="mb-0">Prediction Results</h2>
+                </div>
+                <div class="card-body">
+                    {% if prediction_result %}
+                    <div class="alert {% if 'High' in prediction_result %}alert-danger{% else %}alert-success{% endif %} mb-4">
+                        <h4 class="alert-heading">Result</h4>
+                        <p class="mb-0">{{ prediction_result }}</p>
+                    </div>
+                    
+                    <h4 class="mb-3">Input Information</h4>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Gender:</strong> {{ input_data.gender }}</p>
+                            <p><strong>Age:</strong> {{ input_data.age }}</p>
+                            <p><strong>Hypertension:</strong> {% if input_data.hypertension == 1 %}Yes{% else %}No{% endif %}</p>
+                            <p><strong>Heart Disease:</strong> {% if input_data.heart_disease == 1 %}Yes{% else %}No{% endif %}</p>
+                            <p><strong>Ever Married:</strong> {{ input_data.ever_married }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Work Type:</strong> {{ input_data.work_type }}</p>
+                            <p><strong>Residence Type:</strong> {{ input_data.Residence_type }}</p>
+                            <p><strong>Average Glucose Level:</strong> {{ input_data.avg_glucose_level }}</p>
+                            <p><strong>BMI:</strong> {{ input_data.bmi }}</p>
+                            <p><strong>Smoking Status:</strong> {{ input_data.smoking_status }}</p>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="text-center mt-4">
+                        <a href="{% url 'predictor:predict' %}" class="btn btn-primary">Make Another Prediction</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
